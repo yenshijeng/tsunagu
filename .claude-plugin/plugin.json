@@ -8,5 +8,14 @@
   "homepage": "https://play.aitai.online",
   "repository": "https://github.com/yenshijeng/tsunagu",
   "license": "MIT",
-  "keywords": ["aitai", "tsunagu", "mcp", "skills", "role-cards", "lunatalk"]
+  "keywords": [
+    "aitai",
+    "tsunagu",
+    "mcp",
+    "skills",
+    "role-cards",
+    "lunatalk"
+  ],
+  "icon": ".claude-plugin/icon.png",
+  "privacyPolicyUrl": "https://play.aitai.online/privacy"
 }
