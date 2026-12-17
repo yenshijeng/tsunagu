@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "tsunagu": {
+      "type": "http",
+      "url": "https://play.aitai.online/api/mcp"
+    }
+  }
+}

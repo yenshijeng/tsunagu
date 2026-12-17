@@ -1,0 +1,13 @@
+{
+  "name": "tsunagu",
+  "owner": {
+    "name": "想見你 aitai"
+  },
+  "plugins": [
+    {
+      "name": "tsunagu",
+      "source": "./",
+      "description": "想見你（aitai）的寫卡 MCP 與寫卡技能"
+    }
+  ]
+}
