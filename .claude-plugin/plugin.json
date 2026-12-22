@@ -1,7 +1,7 @@
 {
   "name": "tsunagu",
   "description": "想見你（aitai）的寫卡 MCP Tsunagu：讓 AI 幫你讀寫自己的角色卡與世界書、從 LunaTalk 搬卡、試玩、送審。",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": {
     "name": "想見你 aitai"
   },

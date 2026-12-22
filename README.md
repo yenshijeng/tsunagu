@@ -87,7 +87,7 @@ claude mcp add --transport http tsunagu https://play.aitai.online/api/mcp --head
 | 從 LunaTalk 搬卡 | 「把我 LunaTalk 的《卡名》搬到想見你」（兩邊的 MCP 都要連上） |
 | 匯入 SillyTavern 卡 | 把 JSON 或 PNG 檔給 AI：「用 import_card 匯入」 |
 | 換封面、頭像 | 「把這張圖設成《卡名》的封面」 |
-| 試玩 | 「用 test_chat 跟這張卡玩五輪，告訴我哪裡不自然」 |
+| 試玩 | 「跟這張卡試玩五輪，告訴我哪裡不自然」（AI 會先列出線路與大約點數讓你選，試玩扣你的點數） |
 | 送審 | 「檢查《卡名》還缺什麼，沒問題就送審」（AI 會先問你） |
 
 AI 每次修改前都會自動存快照，改壞了可以到網站「修改紀錄」頁還原。
@@ -99,7 +99,7 @@ AI 每次修改前都會自動存快照，改壞了可以到網站「修改紀�
 | 讀取 | `whoami`、`get_format_guide`、`list_cards`、`get_card`、`list_worldbooks`、`get_worldbook`、`search_entries`、`get_entry`、`list_revisions`、`get_card_panel` |
 | 修改（需修改權限） | `import_card`、`create_card`、`update_card`、`update_card_layout`、`set_card_images`、`set_card_worldbooks`、`create_worldbook`、`update_worldbook`、`upsert_entries`、`batch_entries`、`set_card_panel`、`remove_card_panel`、`upload_panel_asset`、`delete_panel_asset`、`restore_revision`、`submit_for_review` |
 | 檢查與預覽（不寫入） | `validate_card`、`preview_display`、`preview_prompt` |
-| 試玩（需試玩權限） | `test_chat_start`、`test_chat_send` |
+| 試玩（需試玩權限） | `test_chat_lines`、`test_chat_start`、`test_chat_send` |
 
 欄位、上限與寫法以 `get_format_guide` 回傳的為準（數字跟著網站更新）。
 
@@ -108,7 +108,8 @@ AI 每次修改前都會自動存快照，改壞了可以到網站「修改紀�
 - **工具回 `SCOPE`**：權杖或連線沒有這項權限。到「AI 建卡連結」撤銷，再建一個勾了該權限的。
 - **工具回 `CONFLICT`**：你在網站上改過這張卡。叫 AI 重新讀取再改。
 - **回 401 或連不上**：權杖過期或被撤銷；登入連線 30 天沒用也會失效，重新連線即可。
-- **試玩回 `UNAVAILABLE`**：真人玩家優先，這一輪讓出了，不扣額度，等一下再試。每個權杖每天 30 輪。
+- **試玩回 `UNAVAILABLE`**：真人玩家優先，或線路暫時失敗；不扣點，等一下再試。每個權杖每天 30 輪。
+- **試玩回 `LINE_REQUIRED`**：還沒選線路。叫 AI 用 `test_chat_lines` 列出來給你選。
 - **想斷開 AI**：「我的 → AI 建卡連結」撤銷那一筆，立刻失效。
 
 ## 授權
