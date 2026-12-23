@@ -38,7 +38,7 @@ description: Use when writing, importing, migrating from LunaTalk or SillyTavern
 3. 設定多、需要關鍵字觸發的知識放世界書：`create_worldbook` → `upsert_entries` → `set_card_worldbooks` 綁上卡（一張卡最多 10 本）。
 4. 有數值或面板時：`update_card_layout` 設 `stateSchema`／`initialState`／`layoutRules`，必要時 `set_card_panel`。
 5. `validate_card` 檢查、`preview_display` 看開場白與一段 AI 回覆的顯示、`preview_prompt` 看實際組出的提示。
-6. 有試玩權限就試玩幾輪。**試玩扣作者的點數**：先 `test_chat_lines` 列出線路、大約點數與作者的餘額，由作者決定用哪條（不要自己替作者選），再帶 `lineId` 呼叫 `test_chat_start`，接著 `test_chat_send`。玩完告訴作者花了幾點（`points.charged` 加總）。看角色有沒有走鐘、狀態有沒有更新，回報給作者再修。
+6. 有試玩權限就試玩幾輪。**試玩扣作者的點數，平台出一半**（每個帳號每天前 30 輪；列出的點數就是作者要付的）：先 `test_chat_lines` 列出線路、大約點數與作者的餘額，由作者決定用哪條（不要自己替作者選），再帶 `lineId` 呼叫 `test_chat_start`，接著 `test_chat_send`。玩完告訴作者花了幾點（`points.charged` 加總）。看角色有沒有走鐘、狀態有沒有更新，回報給作者再修。
 7. 封面與頭像：作者給的圖用 `set_card_images`（base64 檔或 objects.lunatalk.ai 網址）。圖片會轉成 WebP、拿掉拍攝資訊。
 
 ## 寫得好的重點

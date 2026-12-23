@@ -87,7 +87,7 @@ claude mcp add --transport http tsunagu https://play.aitai.online/api/mcp --head
 | 從 LunaTalk 搬卡 | 「把我 LunaTalk 的《卡名》搬到想見你」（兩邊的 MCP 都要連上） |
 | 匯入 SillyTavern 卡 | 把 JSON 或 PNG 檔給 AI：「用 import_card 匯入」 |
 | 換封面、頭像 | 「把這張圖設成《卡名》的封面」 |
-| 試玩 | 「跟這張卡試玩五輪，告訴我哪裡不自然」（AI 會先列出線路與大約點數讓你選，試玩扣你的點數） |
+| 試玩 | 「跟這張卡試玩五輪，告訴我哪裡不自然」（AI 會先列出線路與大約點數讓你選，試玩扣你的點數，平台出一半） |
 | 送審 | 「檢查《卡名》還缺什麼，沒問題就送審」（AI 會先問你） |
 
 AI 每次修改前都會自動存快照，改壞了可以到網站「修改紀錄」頁還原。
