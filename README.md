@@ -86,6 +86,7 @@ claude mcp add --transport http tsunagu https://play.aitai.online/api/mcp --head
 | 從零寫一張卡 | 「幫我寫一張……的角色卡，先給我大綱，確認後再建」 |
 | 從 LunaTalk 搬卡 | 「把我 LunaTalk 的《卡名》搬到想見你」（兩邊的 MCP 都要連上） |
 | 匯入 SillyTavern 卡 | 把 JSON 或 PNG 檔給 AI：「用 import_card 匯入」 |
+| 把 LunaTalk 的圖搬進圖庫 | 「把這張卡內文的 LunaTalk 圖片搬進我的圖庫，直接用網址，不要自己下載」 |
 | 換封面、頭像 | 「把這張圖設成《卡名》的封面」 |
 | 試玩 | 「跟這張卡試玩五輪，告訴我哪裡不自然」（AI 會先列出線路與大約點數讓你選，試玩扣你的點數，平台出一半） |
 | 送審 | 「檢查《卡名》還缺什麼，沒問題就送審」（AI 會先問你） |
@@ -96,8 +97,8 @@ AI 每次修改前都會自動存快照，改壞了可以到網站「修改紀�
 
 | 類別 | 工具 |
 | --- | --- |
-| 讀取 | `whoami`、`get_format_guide`、`list_cards`、`get_card`、`list_worldbooks`、`get_worldbook`、`search_entries`、`get_entry`、`list_revisions`、`get_card_panel` |
-| 修改（需修改權限） | `import_card`、`create_card`、`update_card`、`update_card_layout`、`set_card_images`、`set_card_worldbooks`、`create_worldbook`、`update_worldbook`、`upsert_entries`、`batch_entries`、`set_card_panel`、`remove_card_panel`、`upload_panel_asset`、`delete_panel_asset`、`restore_revision`、`submit_for_review` |
+| 讀取 | `whoami`、`get_format_guide`、`list_cards`、`get_card`、`list_worldbooks`、`get_worldbook`、`search_entries`、`get_entry`、`list_revisions`、`get_card_panel`、`list_gallery` |
+| 修改（需修改權限） | `import_card`、`create_card`、`update_card`、`update_card_layout`、`set_card_images`、`upload_gallery_image`、`set_card_worldbooks`、`create_worldbook`、`update_worldbook`、`upsert_entries`、`batch_entries`、`set_card_panel`、`remove_card_panel`、`upload_panel_asset`、`delete_panel_asset`、`restore_revision`、`submit_for_review` |
 | 檢查與預覽（不寫入） | `validate_card`、`preview_display`、`preview_prompt` |
 | 試玩（需試玩權限） | `test_chat_lines`、`test_chat_start`、`test_chat_send` |
 
@@ -106,6 +107,7 @@ AI 每次修改前都會自動存快照，改壞了可以到網站「修改紀�
 ## 常見問題
 
 - **工具回 `SCOPE`**：權杖或連線沒有這項權限。到「AI 建卡連結」撤銷，再建一個勾了該權限的。
+- **防毒軟體擋下 AI 的指令**：AI 自己寫腳本處理圖片時，那種寫法常被防毒軟體誤判。不用關防毒，跟 AI 說「圖片直接給 Tsunagu 網址，不要自己下載轉檔」。
 - **工具回 `CONFLICT`**：你在網站上改過這張卡。叫 AI 重新讀取再改。
 - **回 401 或連不上**：權杖過期或被撤銷；登入連線 30 天沒用也會失效，重新連線即可。
 - **試玩回 `UNAVAILABLE`**：真人玩家優先，或線路暫時失敗；不扣點，等一下再試。每個權杖每天 30 輪。

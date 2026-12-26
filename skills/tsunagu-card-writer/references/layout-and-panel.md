@@ -9,6 +9,7 @@
 - HTML 在隔離的沙盒裡顯示：**不執行 JavaScript**，`<script>`、`on*` 屬性、`<iframe>`、`<form>` 都無效。互動用 hc-* 元件：
   - `<hc-btn send="文字">`：填進玩家輸入框，不會自動送出。
   - `hc-bar`、`hc-stat`、`hc-tag`、`hc-collapse`、`hc-form`（搭配 hc-input、hc-radio、hc-checkbox）。
+- 卡片裡的圖用 `upload_gallery_image` 存進作者圖庫；LunaTalk 的圖直接給網址（`urls`）。
 - 外部圖片只允許白名單主機；夾帶第二個網址的代抓網址一律封鎖。
 
 ## 版面規則（layoutRules.rules）
