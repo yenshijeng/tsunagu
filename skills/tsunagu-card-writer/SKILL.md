@@ -34,7 +34,7 @@ description: Use when writing, importing, migrating from LunaTalk or SillyTavern
 ## 從零寫卡
 
 1. 先和作者對齊：角色是誰、玩家扮演誰、第一個場景、玩法（陪伴、劇情、RPG、模擬…）、受眾（不限／男性向／女性向）、分級。給大綱，作者點頭再建。
-2. `create_card` 建私人卡：至少 `name`、`summary`、`description`（主要設定）、`firstMessage`（開場白），再補 `personality`、`scenario`、`systemPrompt`、`outputContract`、`starterReplies`（第一句候選）、`tags`、`categories`（題材至少選一個，名稱照 `get_format_guide` 列的）。
+2. `create_card` 建私人卡：至少 `name`、`summary`、`description`（主要設定）、`firstMessage`（開場白），再補 `personality`、`scenario`、`systemPrompt`、`outputContract`、`starterReplies`（開場預設行動建議）、`tags`、`categories`（題材至少選一個，名稱照 `get_format_guide` 列的）。
 3. 設定多、需要關鍵字觸發的知識放世界書：`create_worldbook` → `upsert_entries` → `set_card_worldbooks` 綁上卡（一張卡最多 10 本）。
 4. 有數值或面板時：`update_card_layout` 設 `stateSchema`／`initialState`／`layoutRules`，必要時 `set_card_panel`。
 5. `validate_card` 檢查、`preview_display` 看開場白與一段 AI 回覆的顯示、`preview_prompt` 看實際組出的提示。

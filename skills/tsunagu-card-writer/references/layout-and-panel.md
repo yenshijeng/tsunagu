@@ -22,7 +22,7 @@ find／replace 清單，把 AI 回覆裡的標記換成版面。注意：
 
 ## 狀態（stateSchema + `<state>`）
 
-模型在每則回覆最後輸出 `<state>{"affection":55}</state>`，平台拿掉、驗證、存檔，再交給狀態面板（panelHtml 的簡化 Mustache 範本）。
+模型在每則回覆最後輸出 `<state>{"affection":55}</state>`，平台拿掉、驗證、存檔，再交給狀態欄（panelHtml 的簡化 Mustache 範本）。
 
 - 欄位型別：number（可設 min／max）、enum、string、boolean、list。
 - 在 `outputContract` 寫清楚每輪要輸出 `<state>`、哪些欄位怎麼變。
