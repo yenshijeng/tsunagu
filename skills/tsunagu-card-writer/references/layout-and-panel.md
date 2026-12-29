@@ -33,6 +33,6 @@ find／replace 清單，把 AI 回覆裡的標記換成版面。注意：
 作者自己寫的一份網頁（HTML＋CSS＋JS），玩家在聊天室按按鈕打開。工具：`set_card_panel`、`get_card_panel`、`remove_card_panel`、`upload_panel_asset`、`delete_panel_asset`。
 
 - 沙盒**不能連網**：所有 CSS、JS 內嵌在同一份 HTML；圖片、音效用 `upload_panel_asset` 上傳後以檔名引用。
-- 用全域物件 `aitai`：`await aitai.ready()`、`aitai.on('messages', …)` 讀目前分支的訊息、`aitai.send({ text, mode: 'fill' })` 填輸入框、`aitai.attach(text)` 把面板資料附在玩家下一則訊息、`aitai.storage` 存檔。
+- 用全域物件 `aitai`：`await aitai.ready()`、`aitai.on('messages', …)` 讀目前分支的訊息、`aitai.send({ text, mode: 'fill', keep: true })` 填輸入框（`keep: true` 會保留玩家打到一半的字、接在下一行；不帶就整個換掉）、`aitai.attach(text)` 把面板資料附在玩家下一則訊息、`aitai.storage` 存檔。
 - 要在幾秒內載入完成；面板不能是玩這張卡的必要條件（有些玩家不會打開）。
 - 不蒐集或外傳玩家資料、不冒充網站介面，違反會被停用。
